@@ -1,0 +1,38 @@
+---
+title: Test post
+date: 2026-12-14 00:00:00 +0300
+categories: [APK, Digest]
+tags: []
+pin: false
+---
+ this post is for Eductional purposes only i bought a *Sonka ProCare L30* , only to find out  the device *WorkStation* application was locked 
+ i attempt to contact "Sonka" but to no avail 
+ Rather than Leaving a fully functionning machine Locked behind software , i decided to unlock it
+ here is how 
+|--------------------------------FILE HEADERS--------------------------------------|
+| Property                 |  Value                                                |
+| ------------------------ | ----------------------------------------------------- |
+| android version          | `7.1.2`                                               |
+| builde number            | `S223-V1.3-SHUANGJIA_LVDS_21.5_2021-12-20_v0.10`      |
+| device model             | `S223-V1.3-SHUANGJIA_LVDS` or `Sonka ProCare L30`     |
+
+
+
+
+
+| Property          | Value                                                                                   |
+| ----------------- | --------------------------------------------------------------------------------------- |
+| name              |  WorkStation.apk                                                                        | 
+| Size              |  23 MB                                                                                  |
+| MD5 checksum      | `83710dac78a820e7593f0b5327e23138`                                                      |
+| SHA-256 checksum  | `bfec64f849769a75788b055afc27491b4320b4c19bef33802f5cf85ba15d1141`                      |
+
+> This is a legally bought second-handed machine.
+{: .prompt-danger }
+
+- Filename: `WorkStation.apk`
+- Type: Android Executable 
+
+Lucky for us The machine comes Pre-rooted , and the root binaries are publicly accessible 
+you can just install termux from [here](https://f-droid.org/en/packages/com.termux/)
+and then you can just type su to enter the root user 
