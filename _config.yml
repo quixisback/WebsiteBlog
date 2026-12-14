@@ -9,7 +9,7 @@ theme: jekyll-theme-chirpy
 lang: en
 
 # Change to your timezone › https://zones.arilyn.cc
-timezone:
+timezone: Asia/Riyadh
 
 # jekyll-seo-tag settings › https://github.com/jekyll/jekyll-seo-tag/blob/master/docs/usage.md
 # ↓ --------------------------
@@ -19,7 +19,7 @@ title: Quix # the main title
 tagline: We build a more secure future one commit at a time # it will display as the subtitle
 
 description: >- # used by seo meta and the atom feed
-  here i blog all my findings for purpose of documetaation & learning 
+  here i blog all my findings for purpose of documentation & learning 
 
 # Fill in the protocol & hostname for your site.
 # E.g. 'https://username.github.io', note that it does not end with a '/'.
@@ -32,18 +32,13 @@ twitter:
   username: twitter_username # change to your Twitter username
 
 social:
-  # Change to your full name.
-  # It will be displayed as the default author of the posts and the copyright owner in the Footer
-  name: 
-  email: quix.security@gmail.com # change to your email address
-  fediverse_handle: # fill in your fediverse handle. E.g. "@username@domain.com"
-  #links:
-    # The first element serves as the copyright owner's link
-    # https://twitter.com/username # change to your Twitter homepage
-    # https://github.com/username # change to your GitHub homepage
-    # Uncomment below to add more social links
-    # - https://www.facebook.com/username
-    # - https://www.linkedin.com/in/username
+  # Shown as the post author and in the footer
+  name: Quix
+  email: quix.security@gmail.com
+  fediverse_handle:
+  links:
+    # The first link is used for your name
+    - https://github.com/quixisback
 
 # Site Verification Settings
 webmaster_verifications:
