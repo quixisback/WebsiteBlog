@@ -33,4 +33,4 @@ Rather than leaving a fully functioning machine locked behind software, I decide
 - Filename: `WorkStation.apk`
 - Type: Android executable
 
-Lucky for us, the machine comes pre-rooted, and the root binaries are publicly accessible. You can install Termux from [here](https://f-droid.org/en/packages/com.termux/), then type `su` to enter the root user.
+Lucky for us, the machine comes pre-rooted, and the root binaries are publicly accessible. You can install Termux from [here] (https://f-droid.org/en/packages/com.termux/), then type `su` to enter the root user.
