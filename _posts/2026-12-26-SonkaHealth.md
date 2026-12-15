@@ -33,4 +33,20 @@ Rather than leaving a fully functioning machine locked behind software, I decide
 - Filename: `WorkStation.apk`
 - Type: Android executable
 
-Lucky for us, the machine comes pre-rooted, and the root binaries are publicly accessible. You can install Termux from (https://f-droid.org/en/packages/com.termux/), then simply type `su` to switch to the root user.
+Lucky for us, the machine comes pre-rooted, and the root binaries are publicly accessible! 
+
+ install [Termux F-droid](https://f-droid.org/en/packages/com.termux/) on the kiosk , then follow these steps
+- connect the kiosk to a into a wire-less internet 
+- on the kiosk's termux type `sshd` 
+  - type in the kiosk `passwd` and set up an easy to remember password <---- note that step  
+  - if it shows not installed type in `pkg install openssh` and try again
+  - and then type in `ifconifg`  
+  - look at the line that says "wlan0" or "wlp2s0"
+![fig0]({{ '/assests/img/fig0.png' | relative url }})
+  - note that *IP ADDRESS* 
+#  WINDOWS GUIDE 
+-  press `win+r`
+-  write in the box `cmd` 
+  - type in `mkdir WorkStation`
+  - and then `scp -P 8022 root@THE_IP_FOR_YOUR_KIOSK:/DA
+  - and  
