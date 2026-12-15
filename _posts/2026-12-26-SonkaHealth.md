@@ -22,7 +22,7 @@ Rather than leaving a fully functioning machine locked behind software, I decide
 
 | Property | Value |
 | --- | --- |
-| Name | `WorkStation.apk` |
+| Name | `base.apk` |
 | Size | 23 MB |
 | MD5 | `83710dac78a820e7593f0b5327e23138` |
 | SHA-256 | `bfec64f849769a75788b055afc27491b4320b4c19bef33802f5cf85ba15d1141` |
@@ -46,15 +46,27 @@ Lucky for us, the machine comes pre-rooted, and the root binaries are publicly a
   - IMAGE GOES HERE !!!!!!!!!
   - paste in this code `su -c "cp /data/app/cn.szsonka.sonkahealth*/base.apk /sdcard/"`            <----- if failed see the troubleshooting guide at the bottom 
 #  WINDOWS GUIDE 
+
 -  press `win+r`
 -  write in the box `cmd` 
   - type in `mkdir WorkStation`
   - and then `scp -P 8022 root@THE_IP_FOR_YOUR_KIOSK:/sdcard/base.apk to copy it on your windows computer 
+  - put it the password you made in the `passwd` step
   - use `dir` to confirm the apk is on your computer
 - install java by using this [link](https://adoptium.net/) and install the LTS version 
   - confirm install by typing in  `cmd` the text  `java --version` ( it should display an output if it doesn't check the troubleshooting guide at the bottom)
 -  apktool is the tool that will allow us to modify the apk install it by clicking [here](https://apktool.org/docs/install/) and follow the on screen  instructions 
 -  verify installation by using `apktool --version` (TIP: you can install jadx too for more in depth analysis by clicking [here](https://github.com/skylot/jadx/releases))
-  - decompile the apk by using `apktool d base.apk` it should take a minute or two`
+  - de-compile the apk by using `apktool d base.apk` it should take a minute or two`
+- head to the folder named `base` 
+- edit  `smali/cn/szsonka/sonkahealth/utils/PrefUtils.smali` (may differ if different version) <---------- if wrong see troubleshooting guide at the bottom 
+- look for this line  `getSkipRegisterPage` (it should be line 1876) 
+  - below it should be a line the says  `const/4 v1, 0x0` change it to say ` const/4 v1, 0x1`
+IMAGE HERE!!!!!!!!
+  
+- recompile it with apktool by using `apktool b base -o base.apk` ( you must not be in the directory ) 
+NOTEEEE /:::DO NOT FORET TO INCLUDE THE APK SIGNER INSTALALTION AND TO MAKEA DEICATED PART TO INSTALL THINS AND THE APK SIGNER
 
+
+   
     
