@@ -12,7 +12,7 @@ I attempted to contact Sonka but had no luck.
 
 Rather than leaving a fully functioning machine locked behind software, I decided to unlock it. Here's how.
 
-### File headers
+#   File headers
 
 | Property | Value |
 | --- | --- |
@@ -34,7 +34,7 @@ Rather than leaving a fully functioning machine locked behind software, I decide
 - Type: Android executable
 
 Lucky for us, the machine comes pre-rooted, and the root binaries are publicly accessible! 
-
+#  KIOSK SETUP 
  install [Termux F-droid](https://f-droid.org/en/packages/com.termux/) on the kiosk , then follow these steps
 - connect the kiosk to a into a wire-less internet 
 - on the kiosk's termux type `sshd` 
@@ -42,10 +42,19 @@ Lucky for us, the machine comes pre-rooted, and the root binaries are publicly a
   - if it shows not installed type in `pkg install openssh` and try again
   - and then type in `ifconifg`  
   - look at the line that says "wlan0" or "wlp2s0"
-  - note that *IP ADDRESS* 
+  - note that *IP ADDRESS*
+  - IMAGE GOES HERE !!!!!!!!!
+  - paste in this code `su -c "cp /data/app/cn.szsonka.sonkahealth*/base.apk /sdcard/"`            <----- if failed see the troubleshooting guide at the bottom 
 #  WINDOWS GUIDE 
 -  press `win+r`
 -  write in the box `cmd` 
   - type in `mkdir WorkStation`
-  - and then `scp -P 8022 root@THE_IP_FOR_YOUR_KIOSK:/DA
-  - and  
+  - and then `scp -P 8022 root@THE_IP_FOR_YOUR_KIOSK:/sdcard/base.apk to copy it on your windows computer 
+  - use `dir` to confirm the apk is on your computer
+- install java by using this [link](https://adoptium.net/) and install the LTS version 
+  - confirm install by typing in  `cmd` the text  `java --version` ( it should display an output if it doesn't check the troubleshooting guide at the bottom)
+-  apktool is the tool that will allow us to modify the apk install it by clicking [here](https://apktool.org/docs/install/) and follow the on screen  instructions 
+-  verify installation by using `apktool --version` (TIP: you can install jadx too for more in depth analysis by clicking [here](https://github.com/skylot/jadx/releases))
+  - decompile the apk by using `apktool d base.apk` it should take a minute or two`
+
+    
