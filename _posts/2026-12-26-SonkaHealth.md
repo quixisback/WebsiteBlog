@@ -1,5 +1,5 @@
 ---
-title: Test post
+title: Sonka kiosk bypass
 date: 2026-12-14 00:00:00 +0300
 categories: [APK, Digest]
 tags: []
@@ -42,7 +42,7 @@ Lucky for us, the machine comes pre-rooted, and the root binaries are publicly a
   - if it shows not installed type in `pkg install openssh` and try again
   - and then type in `ifconifg`  
   - look at the line that says "wlan0" or "wlp2s0"
-![fig0]({{ '/assests/img/fig0.png' | relative url }})
+#![fig0]({{ '/assests/img/fig0.png' | relative url }})
   - note that *IP ADDRESS* 
 #  WINDOWS GUIDE 
 -  press `win+r`
