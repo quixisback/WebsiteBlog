@@ -50,7 +50,7 @@ Lucky for us, the machine comes pre-rooted, and the root binaries are publicly a
 -  press `win+r`
 -  write in the box `cmd` 
   - type in `mkdir WorkStation`
-  - and then `scp -P 8022 root@THE_IP_FOR_YOUR_KIOSK:/sdcard/base.apk to copy it on your windows computer 
+  - and then `scp -P 8022 root@THE_IP_FOR_YOUR_KIOSK:/sdcard/base.apk .` to copy it on your windows computer 
   - put it the password you made in the `passwd` step
   - use `dir` to confirm the apk is on your computer
 - installation 
@@ -80,7 +80,13 @@ IMAGE HERE!!!!!!!!
   - you can move the file by just using "WhatsApp" making a python server or just using  a service like "limewire" bluetooth sharing does NOT work 
 you have now officaly bypassed the login of your kiost
 #  LINUX GUIDE 
+- installation 
+  - fedora
+    - install java  `sudo dnf install java-latest-openjdk-devel`
+  - ubuntu/debian
+    - sudo apt install default-jdk   
+  - arch 
+    - sudo pacman -S jdk-openjdk
+    
 
-
-   
     
