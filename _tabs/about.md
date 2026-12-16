@@ -3,6 +3,8 @@
 icon: fas fa-info-circle
 order: 4
 ---
-
-> Add Markdown syntax content to file `_tabs/about.md`{: .filepath } and it will show up on this page.
-{: .prompt-tip }
+hello my alias is QUIX,(QUIXOTIC) 
+i am 16 middle eastern 
+you can contact me on my mail 
+quix.security@gmail.com
+or my discord quixywixy132
