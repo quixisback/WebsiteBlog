@@ -167,6 +167,7 @@ You have now officially bypassed the login of your kiosk!
 | --- | --- |
 | admin Codes | `666666`,`890345`,`238910` | ( tip the codes are located in PLACE_HOLDER_TEXT_NOT_A_REAL_VALUE)
 | Database    | the database sits in `/data/data/cn.szsonka.sonkahealth*/Databases/sonka.db` |
+
 you can get into the admin passcode area by clicking the sonka logo on the top middle multiple times in the language selector screen
 
 IMAGE GOES HERE!!!!!! 
