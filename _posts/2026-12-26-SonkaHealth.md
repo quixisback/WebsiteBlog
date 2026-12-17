@@ -147,7 +147,7 @@ You have now officially bypassed the login of your kiosk.
   - Edit `smali/cn/szsonka/sonkahealth/utils/PrefUtils.smali` (may differ if different version)
   - Look for this line `getSkipRegisterPage` (it should be around line 1876)
   - Below it should be a line that says `const/4 v1, 0x0` change it to say `const/4 v1, 0x1`
-
+IMAGE GOES HERE!!!!!
 - Compiling the apk
   - Return to the parent directory using `cd ..`
   - Recompile it with apktool by using `apktool b base -o base.apk`
@@ -165,9 +165,11 @@ You have now officially bypassed the login of your kiosk!
 #  EXTRAS 
 | Property | Value |
 | --- | --- |
-| admin Codes | `666666`,`890345`,`238910` | ( tip the codes are located in PLACE_HOLDER_TEXT_NOT_A_REAL_VALUE)
-| Database    | the database sits in `/data/data/cn.szsonka.sonkahealth*/Databases/sonka.db` |
+| admin Codes | `666666`,`890345`,`238910` | 
+| Database    | the database sits in `/data/data/cn.szsonka.sonkahealth*/databases/sonka.db` |
 
+( tip1: the codes are located in "YOUR_APKTOOL_OUTPUT_FOLDER"/smali/cn/szsonka/sonkahealth/constant/Constants.smali *if you followed this guide your apktool output folder would be* `base`)
+( tip2: you can extract phone numbers from pre-recorded customers which you cant do even with the admin codes , the admin codes only give you reports but not the numbers , along with everything you would normally get from the admin codes ) 
 you can get into the admin passcode area by clicking the sonka logo on the top middle multiple times in the language selector screen
 
 IMAGE GOES HERE!!!!!! 
