@@ -74,7 +74,7 @@ Install [Termux F-droid](https://f-droid.org/en/packages/com.termux/) on the kio
 - De-compile & edit
   - De-compile the apk by using `apktool d base.apk` it should take a minute or two
   - Head to the folder named `base` after you run the command
-  - Edit `smali/cn/szsonka/sonkahealth/utils/PrefUtils.smali` (may differ if different version) <---------- if wrong see troubleshooting guide at the bottom
+  - Edit `base/smali/cn/szsonka/sonkahealth/utils/PrefUtils.smali` (may differ if different version) <---------- if wrong see troubleshooting guide at the bottom
   - Look for this line `getSkipRegisterPage` (it should be line 1876)
     - Below it should be a line the says `const/4 v1, 0x0` change it to say `const/4 v1, 0x1`
 
@@ -179,6 +179,7 @@ Here is some stuff I found while digging around.
 | --- | --- | --- |
 | Database path | `/data/data/cn.szsonka.sonkahealth*/databases/sonka.db` | |
 | Phone numbers | Extractable from pre-recorded customers | Not accessible even with the admin codes those give reports only recorded data  & and age  |
+
 you can get into the admin passcode area by clicking the sonka logo on the top middle multiple times in the language selector screen
 
 IMAGE GOES HERE!!!!!! 
@@ -186,7 +187,7 @@ IMAGE GOES HERE!!!!!!
 
 #  TROUBLESHOOTING GUIDE 
 Q: my machine isn't rooted 
-A : if you use the exact version with the builder number you can attempt to download the APK login already by passesd (use at your own risk not guaranteed to be working or could be working with issues ) from here PLACE HOLDER LINK
+A: if you use the exact version with the builder number you can attempt to download the APK login already bypassed (use at your own risk not guaranteed to be working or could be working with issues ) from here PLACE HOLDER LINK
 
 Q: i forgot the password i made with `passwd`
 A: restart device and re-run `passwd` in *termux*
@@ -194,3 +195,21 @@ A: restart device and re-run `passwd` in *termux*
 Q: i ran `su -c "cp /data/app/cn.szsonka.sonkahealth*/base.apk /sdcard/"` but got *no such file ore directory*
 A: use `su -c "pm list package | grep sonka"` you will seem something like `cn.szsonka.sonkahealth_xxx_xxxxx-x` where "xxx_xxxxx-x" can be any value 
 use the printed name in all cases of the cd and the scp 
+
+Q: scp wont connect *connection refused*
+check if the ip is right by re-rnning `ifconfig` on the kiosk and try again if you have recently retarted it or closed the app or left un-touched for a wihle on the kiosk re run   `sshd` and try again
+
+Q: scp wont connect *connection time out*
+A: try the previous step if it doesn't work you can move it via an app or a service of your choice 
+
+Q: on windows apktool failed even after confirming java 
+A: restart `cmd` if the issue persists confirm your *apktool* version is compatible with your *java* or vice-versa 
+
+Q: i cant find `GetSkipRegisterPage` on the specified line
+A: use the find function in your text editor to look for the line `GetSkipRegisterPage` in the file `base/smali/cn/szsonka/sonkahealth/utils/PrefUtils.smali`
+
+Q: where is MacOS guide
+A: no ¯\_(ツ)_/¯ 
+
+contact info
+mail quix.security@gmail.com
