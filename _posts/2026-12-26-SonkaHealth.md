@@ -81,7 +81,7 @@ Install [Termux F-droid](https://f-droid.org/en/packages/com.termux/) on the kio
     IMAGE HERE!!!!!!!!
 
 - Compiling the apk
-  - Recompile it with apktool by using `apktool b base -o base.apk` (you must not be in the directory) (CAUTION: IT WILL NOT WORK IF U DON'T SIGN IT)
+  - Recompile it with apktool by using `apktool b base -o base.apk` (you must not be in the base directory while running this command) (CAUTION: IT WILL NOT WORK IF U DON'T SIGN IT)
   - Make a signing key by just pasting:
     ```
     keytool -genkeypair -v -keystore sonka-release.jks -alias sonka -keyalg RSA -keysize 2048 -validity 10000
@@ -95,10 +95,10 @@ Install [Termux F-droid](https://f-droid.org/en/packages/com.termux/) on the kio
     ```
     apksigner sign --ks sonka-release.jks --ks-key-alias sonka base.apk
     ```
-  - confirm the apk is signed 
-  ```
-  apksigner verify base.apk
-  ```
+  - confirm the apk is signed
+    ```
+    apksigner verify base.apk
+    ```
 - Moving the file
   - You can move the file by just using "WhatsApp" making a python server or just using a service like "limewire" bluetooth sharing does NOT work
 
@@ -148,12 +148,14 @@ You have now officially bypassed the login of your kiosk.
   - Edit `smali/cn/szsonka/sonkahealth/utils/PrefUtils.smali` (may differ if different version)
   - Look for this line `getSkipRegisterPage` (it should be around line 1876)
   - Below it should be a line that says `const/4 v1, 0x0` change it to say `const/4 v1, 0x1`
-IMAGE GOES HERE!!!!!
+
+  IMAGE GOES HERE!!!!!
+
 - Compiling the apk
   - Return to the parent directory using `cd ..`
   - Recompile it with apktool by using `apktool b base -o base.apk`
   - Make a signing key by pasting `keytool -genkeypair -v -keystore sonka-release.jks -alias sonka -keyalg RSA -keysize 2048 -validity 10000` it will create the signing key
-  - If you plan on editing the apk again make sure you have a backup of the key this is not a required step 
+  - If you plan on editing the apk again make sure you have a backup of the key this is not a required step
   - Use the key you generated to sign the apk `apksigner sign --ks sonka-release.jks --ks-key-alias sonka base.apk`
   - Verify the signature using `apksigner verify base.apk`
 
@@ -163,7 +165,8 @@ IMAGE GOES HERE!!!!!
 
 You have now officially bypassed the login of your kiosk!
 
-#  Extras
+## Extras
+
 Here is some stuff I found while digging around.
 
 | Property | Value | Notes |
@@ -173,43 +176,42 @@ Here is some stuff I found while digging around.
 | Admin code 3 | `238910` | Unlocks some hidden settings (varies by model, not enough data to test on my side) |
 | Code location | `smali/cn/szsonka/sonkahealth/constant/Constants.smali` | Inside your apktool output folder which would be `base` if you followed this guide |
 
--  databases 
+- databases
 
 | Property | Value | Notes |
 | --- | --- | --- |
 | Database path | `/data/data/cn.szsonka.sonkahealth*/databases/sonka.db` | |
-| Phone numbers | Extractable from pre-recorded customers | Not accessible even with the admin codes those give reports only recorded data  & and age  |
+| Phone numbers | Extractable from pre-recorded customers | Not accessible even with the admin codes those give reports only recorded data  & and age |
 
 you can get into the admin passcode area by clicking the sonka logo on the top middle multiple times in the language selector screen
 
-IMAGE GOES HERE!!!!!! 
+IMAGE GOES HERE!!!!!!
 
+## Troubleshooting guide
 
-#  TROUBLESHOOTING GUIDE 
-Q: my machine isn't rooted 
+Q: my machine isn't rooted
 A: if you use the exact version with the builder number you can attempt to download the APK login already bypassed (use at your own risk not guaranteed to be working or could be working with issues ) from here PLACE HOLDER LINK
 
 Q: i forgot the password i made with `passwd`
 A: restart device and re-run `passwd` in *termux*
 
 Q: i ran `su -c "cp /data/app/cn.szsonka.sonkahealth*/base.apk /sdcard/"` but got *no such file ore directory*
-A: use `su -c "pm list package | grep sonka"` you will seem something like `cn.szsonka.sonkahealth_xxx_xxxxx-x` where "xxx_xxxxx-x" can be any value 
-use the printed name in all cases of the cd and the scp 
+A: use `su -c "pm list package | grep sonka"` you will seem something like `cn.szsonka.sonkahealth_xxx_xxxxx-x` where "xxx_xxxxx-x" can be any value
+use the printed name in all cases of the cd and the scp
 
 Q: scp wont connect *connection refused*
-check if the ip is right by re-rnning `ifconfig` on the kiosk and try again if you have recently retarted it or closed the app or left un-touched for a wihle on the kiosk re run   `sshd` and try again
+check if the ip is right by re-running `ifconfig` on the kiosk and try again if you have recently retarted it or closed the app or left un-touched for a wihle on the kiosk re run `sshd` and try again
 
 Q: scp wont connect *connection time out*
-A: try the previous step if it doesn't work you can move it via an app or a service of your choice 
+A: try the previous step if it doesn't work you can move it via an app or a service of your choice
 
-Q: on windows apktool failed even after confirming java 
-A: restart `cmd` if the issue persists confirm your *apktool* version is compatible with your *java* or vice-versa 
+Q: on windows apktool failed even after confirming java
+A: restart `cmd` if the issue persists confirm your *apktool* version is compatible with your *java* or vice-versa
 
 Q: i cant find `GetSkipRegisterPage` on the specified line
 A: use the find function in your text editor to look for the line `GetSkipRegisterPage` in the file `base/smali/cn/szsonka/sonkahealth/utils/PrefUtils.smali`
 
-Q: where is MacOS guide
-A: no ¯\_(ツ)_/¯ 
-
 contact info
 mail quix.security@gmail.com
+
+AI transparency : every word is made by a human for humans including punctuation  however the style (code blocks , spaces , bullets , ) where made by ai 
