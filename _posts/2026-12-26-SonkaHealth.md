@@ -23,6 +23,7 @@ Rather than leaving a fully functioning machine locked behind software, I decide
 | Property | Value |
 | --- | --- |
 | Name | `base.apk` |
+| directory name | cn.szsonka.sonkahealth_a02_ajpc-1 |
 | Size | 23 MB |
 | MD5 checksum | `83710dac78a820e7593f0b5327e23138` |
 | SHA-256 checksum | `bfec64f849769a75788b055afc27491b4320b4c19bef33802f5cf85ba15d1141` |
@@ -162,14 +163,34 @@ IMAGE GOES HERE!!!!!
 
 You have now officially bypassed the login of your kiosk!
 
-#  EXTRAS 
-| Property | Value |
-| --- | --- |
-| admin Codes | `666666`,`890345`,`238910` | 
-| Database    | the database sits in `/data/data/cn.szsonka.sonkahealth*/databases/sonka.db` |
+#  Extras
+Here is some stuff I found while digging around.
 
-( tip1: the codes are located in "YOUR_APKTOOL_OUTPUT_FOLDER"/smali/cn/szsonka/sonkahealth/constant/Constants.smali *if you followed this guide your apktool output folder would be* `base`)
-( tip2: you can extract phone numbers from pre-recorded customers which you cant do even with the admin codes , the admin codes only give you reports but not the numbers , along with everything you would normally get from the admin codes ) 
+| Property | Value | Notes |
+| --- | --- | --- |
+| Engineering code | `666666` | Unlocks *Eight electrodes* testing mode |
+| Admin code 1 & 2 | `890345` | Normal admin codes |
+| Admin code 3 | `238910` | Unlocks some hidden settings (varies by model, not enough data to test on my side) |
+| Code location | `smali/cn/szsonka/sonkahealth/constant/Constants.smali` | Inside your apktool output folder which would be `base` if you followed this guide |
+
+-  databases 
+
+| Property | Value | Notes |
+| --- | --- | --- |
+| Database path | `/data/data/cn.szsonka.sonkahealth*/databases/sonka.db` | |
+| Phone numbers | Extractable from pre-recorded customers | Not accessible even with the admin codes those give reports only recorded data  & and age  |
 you can get into the admin passcode area by clicking the sonka logo on the top middle multiple times in the language selector screen
 
 IMAGE GOES HERE!!!!!! 
+
+
+#  TROUBLESHOOTING GUIDE 
+Q: my machine isn't rooted 
+A : if you use the exact version with the builder number you can attempt to download the APK login already by passesd (use at your own risk not guaranteed to be working or could be working with issues ) from here PLACE HOLDER LINK
+
+Q: i forgot the password i made with `passwd`
+A: restart device and re-run `passwd` in *termux*
+
+Q: i ran `su -c "cp /data/app/cn.szsonka.sonkahealth*/base.apk /sdcard/"` but got *no such file ore directory*
+A: use `su -c "pm list package | grep sonka"` you will seem something like `cn.szsonka.sonkahealth_xxx_xxxxx-x` where "xxx_xxxxx-x" can be any value 
+use the printed name in all cases of the cd and the scp 
