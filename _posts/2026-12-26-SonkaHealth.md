@@ -40,7 +40,7 @@ Lucky for us, the machine comes pre-rooted, and the root binaries are publicly a
 
 Install [Termux F-droid](https://f-droid.org/en/packages/com.termux/) on the kiosk, then follow these steps:
 
-- Connect the kiosk to a into a wire-less internet
+- Connect the kiosk to a into a wireless internet
 - On the kiosk's termux type `sshd`
   - Type in the kiosk `passwd` and set up an easy to remember password <---- note that step
   - If it shows not installed type in `pkg install openssh` and try again
@@ -60,17 +60,17 @@ Install [Termux F-droid](https://f-droid.org/en/packages/com.termux/) on the kio
 - Write in the box `cmd`
   - Type in `mkdir WorkStation`
   - And then `scp -P 8022 root@THE_IP_FOR_YOUR_KIOSK:/sdcard/base.apk .` to copy it on your windows computer
-  - enter password you made in the `passwd` step
+  - enter the password you made in the `passwd` step
   - Use `dir` to confirm the apk is on your computer
 - Installation
   - Install java by using this [link](https://adoptium.net/) and install the LTS version
   - Install android studio cli from [here](https://developer.android.com/studio#command-line-tools-only)
-    - When you confirm the installation of android studio cli tools type in `sdkmanager.bat --install "build-tools;36.0.0` to install apk signer
+    - When you confirm the installation of android studio cli tools type in `sdkmanager.bat --install "build-tools;36.0.0"` to install apksigner
   - Apktool is the tool that will allow us to modify the apk install it by clicking [here](https://apktool.org/docs/install/) and follow the on screen instructions
 - Confirmation (run the following in cmd)
   - Confirm java by typing in `java --version` (it should display an output if it doesn't check the troubleshooting guide at the bottom)
   - Confirm installation by using `apktool --version` (TIP: you can install jadx too for more in depth analysis by clicking [here](https://github.com/skylot/jadx/releases))
-  - Confirm command line tools by running `adb --version` <------ if it says command not found see the trouble shooting guide at the bottom
+  - Confirm the command line tools by running `adb --version` <------ if it says command not found see the trouble shooting guide at the bottom
 - De-compile & edit
   - De-compile the apk by using `apktool d base.apk` it should take a minute or two
   - Head to the folder named `base` after you run the command
@@ -83,12 +83,12 @@ change it to
 
 
 - Compiling the apk
-  - Recompile it with apktool by using `apktool b base -o base.apk` (you must not be in the base directory while running this command) (CAUTION: IT WILL NOT WORK IF U DON'T SIGN IT)
+  - Recompile it with apktool by using `apktool b base -o base.apk` (you must not be in the base directory while running this command) (CAUTION: IT WILL NOT WORK IF YOU DON'T SIGN IT)
   - Make a signing key by just pasting:
     ```
     keytool -genkeypair -v -keystore sonka-release.jks -alias sonka -keyalg RSA -keysize 2048 -validity 10000
     ```
-    it will create the signing key
+    this will create the signing key
 (note: If you plan on editing the apk again make sure you have a backup of the file as an ease of mind this is not a required step)
     
 
@@ -131,12 +131,12 @@ You have now officially bypassed the login of your kiosk.
     - Install java `sudo pacman -S jdk-openjdk`
     - Install apktool using AUR `yay -S apktool`
     - Install android sdk tools `yay -S android-sdk-cmdline-tools-latest android-sdk-build-tools android-sdk-platform-tools`
-  - Install apk signer by typing `sdkmanager --install "build-tools;36.0.0"`
+    - Install apksigner by typing `sdkmanager --install "build-tools;36.0.0"`
 
 - Confirmation (run the following in your terminal)
   - Confirm java by typing `java --version`
   - Confirm apktool by typing `apktool --version`
-  - Confirm apk signer by typing `apksigner version`
+  - Confirm apksigner by typing `apksigner version`
   - Confirm command line tools by running `adb --version` (if it says command not found, check the troubleshooting guide at the bottom)
   - TIP: you can install jadx too for more in-depth analysis by clicking [here](https://github.com/skylot/jadx/releases)
 
@@ -194,22 +194,23 @@ as shown here
 ## Troubleshooting guide
 
 Q: my machine isn't rooted
+
 A: if you use the exact version with the builder number you can attempt to download the APK login already bypassed (use at your own risk not guaranteed to be working or could be working with issues ) from [here](https://github.com/quixisback/WebsiteBlog/releases/tag/SonkaHealthAPK)
 
 Q: i forgot the password i made with `passwd`
 
 A: restart device and re-run `passwd` in *termux*
 
-Q: i ran `su -c "cp /data/app/cn.szsonka.sonkahealth*/base.apk /sdcard/"` but got *no such file or directory*
+Q: i ran `su -c "cp /data/app/cn.szsonka.sonkahealth*/base.apk /sdcard/"` but got "no such file or directory"
 
-A: use `su -c "pm list package | grep sonka"` you will seem something like `cn.szsonka.sonkahealth_xxx_xxxxx-x` where "xxx_xxxxx-x" can be any value
+A: use `su -c "pm list package | grep sonka"` you will see something like `cn.szsonka.sonkahealth_xxx_xxxxx-x` where "xxx_xxxxx-x" can be any value
 use the printed name in all cases of the cd and the scp
 
-Q: scp wont connect *connection refused*
+Q: scp won't connect *connection refused*
 
-A: check if the ip is right by re-running `ifconfig` on the kiosk and try again if you have recently retarted it or closed the app or left un-touched for a while on the kiosk re run `sshd` and try again
+A: check if the ip is right by re-running `ifconfig` on the kiosk and try again if you have recently retarted it or closed the app or left untouched for a while on the kiosk re run `sshd` and try again
 
-Q: scp wont connect *connection time out*
+Q: scp won't connect *connection time out*
 
 A: try the previous step if it doesn't work you can move it via an app or a service of your choice
 
@@ -217,9 +218,9 @@ Q: on windows apktool failed even after confirming java
 
 A: restart `cmd` if the issue persists confirm your *apktool* version is compatible with your *java* or vice-versa
 
-Q: i cant find `GetSkipRegisterPage` on the specified line
+Q: i can't find `getSkipRegisterPage` on the specified line
 
-A: use the find function in your text editor to look for the line `GetSkipRegisterPage` in the file `base/smali/cn/szsonka/sonkahealth/utils/PrefUtils.smali`
+A: use the find function in your text editor to look for the line `getSkipRegisterPage` in the file `base/smali/cn/szsonka/sonkahealth/utils/PrefUtils.smali`
 
 contact info
 
